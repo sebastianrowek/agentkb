@@ -288,7 +288,7 @@ class IndexStore:
         return {}
 
     def save_state(self, state: dict):
-        self.state_path.write_text(json.dumps(state, indent=2))
+        self.state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
     def close(self):
         if self._conn:

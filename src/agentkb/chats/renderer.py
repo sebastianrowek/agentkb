@@ -92,7 +92,7 @@ def _load_existing_readable_metadata(readable_dir: Path) -> tuple[dict[str, dict
         if md_file.name == "_index.md":
             continue
         try:
-            text = md_file.read_text()
+            text = md_file.read_text(encoding="utf-8")
             fm = parse_frontmatter(text)
         except Exception:
             continue
@@ -394,7 +394,7 @@ def export_readable(sessions_dir: Path, readable_dir: Path) -> dict:
     old_state = {}
     if state_path.exists():
         try:
-            old_state = json.loads(state_path.read_text())
+            old_state = json.loads(state_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             pass
 
@@ -451,7 +451,7 @@ def export_readable(sessions_dir: Path, readable_dir: Path) -> dict:
             old_path = readable_dir / str(existing_meta.get("filename", ""))
             if old_path.exists() and old_path != out_path:
                 old_path.unlink()
-        out_path.write_text(md_content)
+        out_path.write_text(md_content, encoding="utf-8")
 
         metadata["filename"] = f"{month}/{filename}"
         all_metadata.append(metadata)
@@ -474,9 +474,9 @@ def export_readable(sessions_dir: Path, readable_dir: Path) -> dict:
             f"{meta.get('messages', 0)} messages"
         )
     index_lines.append("")
-    (readable_dir / "_index.md").write_text("\n".join(index_lines))
+    (readable_dir / "_index.md").write_text("\n".join(index_lines), encoding="utf-8")
 
-    state_path.write_text(json.dumps(new_state, indent=2))
+    state_path.write_text(json.dumps(new_state, indent=2), encoding="utf-8")
 
     return {"generated": generated, "skipped": skipped, "total": len(source_files)}
 

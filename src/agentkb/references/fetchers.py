@@ -109,6 +109,6 @@ def _fetch_url(ref: Ref, dest: Path) -> None:
 
     dest.mkdir(parents=True, exist_ok=True)
     html = resp.text
-    (dest / "source.html").write_text(html)
-    (dest / "source.md").write_text(html_to_markdown(html))
-    (dest / "_source_url.txt").write_text(ref.source + "\n")
+    (dest / "source.html").write_text(html, encoding="utf-8")
+    (dest / "source.md").write_text(html_to_markdown(html), encoding="utf-8")
+    (dest / "_source_url.txt").write_text(ref.source + "\n", encoding="utf-8")

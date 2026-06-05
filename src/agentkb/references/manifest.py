@@ -48,7 +48,7 @@ def save(refs: list[Ref]) -> None:
     p = manifest_path()
     p.parent.mkdir(parents=True, exist_ok=True)
     payload = {"refs": [{k: v for k, v in asdict(r).items() if v is not None} for r in refs]}
-    p.write_text(json.dumps(payload, indent=2) + "\n")
+    p.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def find(refs: list[Ref], ref_id: str) -> Ref | None:

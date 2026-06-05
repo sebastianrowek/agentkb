@@ -105,7 +105,7 @@ def load_handles(raw_dir: Path) -> dict:
 
 def save_handles(raw_dir: Path, handles: dict) -> None:
     raw_dir.mkdir(parents=True, exist_ok=True)
-    _handles_path(raw_dir).write_text(json.dumps({"handles": handles}, indent=2) + "\n")
+    _handles_path(raw_dir).write_text(json.dumps({"handles": handles}, indent=2) + "\n", encoding="utf-8")
 
 
 def resolve_handle(username: str) -> dict:
@@ -138,7 +138,7 @@ def add_handle(raw_dir: Path, username: str) -> dict:
     # Also cache the user record for rendering.
     handle_dir = raw_dir / username
     handle_dir.mkdir(parents=True, exist_ok=True)
-    (handle_dir / "user.json").write_text(json.dumps(user, indent=2) + "\n")
+    (handle_dir / "user.json").write_text(json.dumps(user, indent=2) + "\n", encoding="utf-8")
 
     return entry
 
@@ -171,7 +171,7 @@ def _load_cursor(handle_dir: Path) -> dict:
 
 
 def _save_cursor(handle_dir: Path, cursor: dict) -> None:
-    _cursor_path(handle_dir).write_text(json.dumps(cursor, indent=2) + "\n")
+    _cursor_path(handle_dir).write_text(json.dumps(cursor, indent=2) + "\n", encoding="utf-8")
 
 
 def _tweet_is_kept(tweet: dict, author_id: str) -> bool:
@@ -578,7 +578,7 @@ def render(raw_dir: Path, readable_dir: Path) -> dict:
 
             out_path = readable_dir / month / filename
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(content)
+            out_path.write_text(content, encoding="utf-8")
 
             new_state[state_key] = content_hash
             meta["filename"] = rel_path
@@ -603,9 +603,9 @@ def render(raw_dir: Path, readable_dir: Path) -> dict:
         suffix = f" (thread, {length})" if length > 1 else ""
         index_lines.append(f"- [{title}]({fname}) — @{handle}{suffix}")
     index_lines.append("")
-    (readable_dir / "_index.md").write_text("\n".join(index_lines))
+    (readable_dir / "_index.md").write_text("\n".join(index_lines), encoding="utf-8")
 
-    state_path.write_text(json.dumps(new_state, indent=2) + "\n")
+    state_path.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
 
     return {"generated": generated, "skipped": skipped, "total": total}
 
