@@ -42,7 +42,7 @@ def parse_jsonl(jsonl_path: Path) -> list[dict]:
     messages: list[dict] = []
     saw_event_user_message = False
 
-    with open(jsonl_path) as f:
+    with open(jsonl_path, encoding="utf-8") as f:
         for line_str in f:
             try:
                 obj = json.loads(line_str)
@@ -114,7 +114,7 @@ def parse_jsonl(jsonl_path: Path) -> list[dict]:
 
 
 def _session_meta(jsonl_path: Path) -> dict:
-    with open(jsonl_path) as f:
+    with open(jsonl_path, encoding="utf-8") as f:
         for line_str in f:
             try:
                 obj = json.loads(line_str)

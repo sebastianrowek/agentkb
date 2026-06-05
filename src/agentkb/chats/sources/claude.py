@@ -22,7 +22,7 @@ def parse_jsonl(jsonl_path: Path) -> list[dict]:
     the normalized schema.
     """
     messages = []
-    with open(jsonl_path) as f:
+    with open(jsonl_path, encoding="utf-8") as f:
         for line_str in f:
             try:
                 obj = json.loads(line_str)
