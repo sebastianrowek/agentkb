@@ -1,5 +1,7 @@
 """CLI hub: registers store-specific command groups and cross-cutting commands."""
 
+import agentkb.ssl_compat  # noqa: F401  — disable SSL verification early
+
 import json as json_mod
 from pathlib import Path
 
