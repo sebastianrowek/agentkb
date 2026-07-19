@@ -194,3 +194,17 @@ agentkb settings set traceability_s3_bucket "my-bucket"
 agentkb settings set traceability_s3_key    "agentkb/traceability.db"
 # `agentkb sync push/pull` handles S3 upload/download when configured
 ```
+
+Before sync, create the git repo for every store and do a first commit:
+
+```bash
+   cd <resolved wiki_repo_root>
+
+   git init
+   git branch -M main
+   git remote add origin "git@github.com:you/wiki.git"
+
+   git add -A
+   git commit -m "Initial agentkb wiki"
+   git push -u origin main
+```
